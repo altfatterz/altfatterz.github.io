@@ -20,9 +20,9 @@ paginate_path: /page:num/
 footer-links:
   email: altfatterz@gmail.com
   github: altfatterz
-  linkedin: zoltanaltfatter
+  linkedin: altfatterz
   rss: rss
-  twitter: altfatterz
+  x: altfatterz
 
 disqus: zoltanaltfatter
 

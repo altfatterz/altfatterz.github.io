@@ -1,23 +1,33 @@
-
 //
-// VARIABLES
+// VARIABLES — "Night shift" theme
 //
 
-// Colors
-$blue: #4183C4;
+// Surfaces
+$bg: #0E1116;
+$surface: #161B22;
+$surface-2: #1C232E;
+$code-bg: #0B0E13;
+$border: #222833;
+$border-strong: #2C3544;
 
-// Grays
-$black: #000;
-$darkerGray: #222;
-$darkGray: #333;
-$gray: #666;
-$lightGray: #eee;
-$white: #fff;
+// Text
+$text: #E6E8EB;
+$text-soft: #C7CED8;
+$text-muted: #9AA4B2;
+$text-faint: #8F9AAA;
+
+// Accent
+$accent: #5EEAD4;
+$accent-hover: #99F6E4;
+$accent-ink: #0E1116;
 
 // Font stacks
-$Serif: 'Roboto Slab', serif;
-$SansSerif: 'Roboto', sans-serif;
-$Monospace: 'Roboto Mono', monospace;
+$Display: 'Space Grotesk', system-ui, sans-serif;
+$SansSerif: 'Inter', system-ui, sans-serif;
+$Monospace: 'JetBrains Mono', ui-monospace, monospace;
+
+// Layout
+$container: 1120px;
 
 // Mobile breakpoints
 @mixin mobile {

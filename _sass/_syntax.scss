@@ -1,0 +1,27 @@
+// Syntax highlighting (Rouge) — dark palette matching the theme
+@use "variables" as *;
+
+.highlight { color: #E6E8EB; }
+.highlight .hll { background-color: #1C232E; }
+.highlight .c, .highlight .ch, .highlight .cm, .highlight .cp, .highlight .cpf,
+.highlight .c1, .highlight .cs { color: #7D8796; font-style: italic; }
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp,
+.highlight .kr, .highlight .kv { color: #F472B6; }
+.highlight .kt { color: #93C5FD; }
+.highlight .o, .highlight .ow { color: #F472B6; }
+.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .dl,
+.highlight .sd, .highlight .s2, .highlight .se, .highlight .sh, .highlight .si,
+.highlight .sx, .highlight .sr, .highlight .s1, .highlight .ss { color: #A7F3D0; }
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi,
+.highlight .il, .highlight .mo, .highlight .mx { color: #FDBA74; }
+.highlight .na, .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #93C5FD; }
+.highlight .nb, .highlight .bp { color: #5EEAD4; }
+.highlight .nc, .highlight .nn, .highlight .ne { color: #FDE68A; }
+.highlight .nf, .highlight .fm { color: #5EEAD4; }
+.highlight .nt { color: #F472B6; }
+.highlight .nd { color: #FDBA74; }
+.highlight .gd { color: #FCA5A5; }
+.highlight .gi { color: #A7F3D0; }
+.highlight .gh, .highlight .gu { color: #93C5FD; font-weight: 600; }
+.highlight .gp { color: $accent; }
+.highlight .err { color: #E6E8EB; background: none; }

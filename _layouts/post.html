@@ -2,38 +2,54 @@
 layout: default
 ---
 
-<article class="post detailed">
-  <h1>{{ page.title }}</h1>
-
-  <div>
-    <p class="author_title">{{site.author}}  ·  {{ page.date | date: "%B %e, %Y" }}</p>
+<header class="post-header">
+  <a class="back-link" href="{{ site.baseurl }}/">← all posts</a>
+  <h1 class="post-title">{{ page.title }}</h1>
+  <div class="post-meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>
     {% if page.last_modified_at %}
-    <p class="author_title" datetime="{{ page.last_modified_at | date_to_xmlschema }}">(Updated: {{ page.last_modified_at | date: "%b %-d, %Y" }})</p>
+    <span>updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d %b %Y" }}</time></span>
     {% endif %}
-    <div class="post-tags">
-      {% if post %}
-      {% assign categories = post.categories %}
-      {% else %}
-      {% assign categories = page.categories %}
-      {% endif %}
-      {% for category in categories %}
-      <a href="{{site.baseurl}}/categories/#{{category|slugize}}">{{category}}</a>
-      {% unless forloop.last %}&nbsp;{% endunless %}
-      {% endfor %}
-    </div>
+    {% if page.tags.size > 0 %}
+    <span class="chips">{% for tag in page.tags %}<a class="tag-chip" href="{{ site.baseurl }}/tags/#{{ tag | strip | slugify }}">#{{ tag | strip }}</a>{% endfor %}</span>
+    {% endif %}
   </div>
+</header>
 
-  <div class="entry">
+<div class="post-layout">
+  <article class="entry" id="post-content">
     {{ content }}
-  </div>
 
-  <div>
-    <p><span class="share-box">Share:</span> <a href="http://twitter.com/share?text={{ page.title }}&url={{site.url}}{{page.url}}" target="_blank">Twitter</a></p>
-  </div>
+    <nav class="post-nav" aria-label="More posts">
+      {% if page.previous %}
+      <a href="{{ site.baseurl }}{{ page.previous.url }}"><span class="label">← PREVIOUS</span>{{ page.previous.title }}</a>
+      {% endif %}
+      {% if page.next %}
+      <a class="next" href="{{ site.baseurl }}{{ page.next.url }}"><span class="label">NEXT →</span>{{ page.next.title }}</a>
+      {% endif %}
+    </nav>
 
-  <!--<div class="date">
-    Written on {{ page.date | date: "%B %e, %Y" }}
-  </div>-->
+    <p class="share">share: <a href="https://x.com/intent/post?text={{ page.title | url_encode }}&amp;url={{ site.url }}{{ page.url }}" target="_blank" rel="noopener">x</a></p>
+  </article>
 
-<!--  {% include disqus.html %}-->
-</article>
+  <aside class="post-aside">
+    <div class="post-aside-inner">
+      <nav class="toc" id="toc" aria-label="On this page" hidden>
+        <span class="toc-title">ON THIS PAGE</span>
+      </nav>
+      {% if page.next %}
+      <div class="aside-card">
+        <span class="aside-label">NEXT UP</span>
+        <a href="{{ site.baseurl }}{{ page.next.url }}">{{ page.next.title }} →</a>
+      </div>
+      {% elsif page.previous %}
+      <div class="aside-card">
+        <span class="aside-label">READ NEXT</span>
+        <a href="{{ site.baseurl }}{{ page.previous.url }}">{{ page.previous.title }} →</a>
+      </div>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+
+<script src="{{ site.baseurl }}/js/post.js" defer></script>

@@ -5,8 +5,8 @@ permalink: /search/
 ---
 
 <div id="search-container">
-    <input type="text" id="search-input" placeholder="Search through the blog posts...">
-    <ul id="results-container"></ul>
+    <input type="search" id="search-input" aria-label="Search posts" placeholder="Search through the blog posts...">
+    <ul id="results-container" class="archive-list"></ul>
 </div>
 
 <script src="{{ site.baseurl }}/js/simple-jekyll-search.min.js" type="text/javascript"></script>
@@ -15,7 +15,7 @@ permalink: /search/
     SimpleJekyllSearch({
     searchInput: document.getElementById('search-input'),
     resultsContainer: document.getElementById('results-container'),
-    searchResultTemplate: '<div style="text-align: left !important;"><a href="{url}"><h1 style="text-align:left !important;">{title}</h1></a><span style="text-align:left !important;">{date}</span></div>',
+    searchResultTemplate: '<li><a href="{url}"><span class="date">{date}</span>{title}</a></li>',
     json: '{{ site.baseurl }}/search.json'
     });
 </script>

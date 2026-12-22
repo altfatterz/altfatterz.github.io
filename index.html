@@ -2,48 +2,90 @@
 layout: default
 ---
 
-<div class="posts">
-  {% for post in paginator.posts %}
-  <article class="post">
-    <a href="{{ site.baseurl }}{{ post.url }}">
-      <h1>{{ post.title }}</h1>
+{% assign posts = paginator.posts %}
+{% if paginator.page == 1 %}
+<section class="hero">
+  <p class="hero-kicker">$ whoami — {{ site.description | downcase }}</p>
+  <h1 class="hero-title">Hands-on notes on Kubernetes, Spring Boot and the cloud-native stack.</h1>
+  <p class="hero-lead">Step-by-step walkthroughs with working code, written while figuring things out.</p>
+</section>
 
-      <div>
-        <p class="post_date">{{ post.date | date: "%B %e, %Y" }}</p>
-      </div>
-    </a>
-    <div class="entry">
-      {{ post.excerpt }}
-    </div>
-
-    <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-  </article>
-  {% endfor %}
-
-  <!-- pagination -->
-  {% if paginator.total_pages > 1 %}
-  <div class="pagination">
-    {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo; Prev</a>
-    {% else %}
-    <span>&laquo; Prev</span>
-    {% endif %}
-
-    {% for page in (1..paginator.total_pages) %}
-    {% if page == paginator.page %}
-    <span class="webjeda">{{ page }}</span>
-    {% elsif page == 1 %}
-    <a href="/">{{ page }}</a>
-    {% else %}
-    <a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a>
-    {% endif %}
-    {% endfor %}
-
-    {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Next &raquo;</a>
-    {% else %}
-    <span>Next &raquo;</span>
+{% assign latest = posts.first %}
+<a class="featured" href="{{ site.baseurl }}{{ latest.url }}">
+  <div class="featured-body">
+    <span class="featured-label">Latest · {{ latest.date | date: "%-d %b %Y" }}</span>
+    <h2 class="featured-title">{{ latest.title }}</h2>
+    <p class="featured-excerpt">{{ latest.excerpt | strip_html | truncatewords: 45 }}</p>
+    {% if latest.tags.size > 0 %}
+    <div class="chips">{% for tag in latest.tags %}<span class="tag-chip">#{{ tag | strip }}</span>{% endfor %}</div>
     {% endif %}
   </div>
+  <div class="terminal" aria-hidden="true">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <div><span class="prompt">$</span> head -5 {{ latest.slug }}.md</div>
+    <div class="dim">---</div>
+    <div><span class="key">layout:</span> post</div>
+    <div><span class="key">title:</span> {{ latest.title }}</div>
+    <div><span class="key">tags:</span> [{{ latest.tags | join: ", " }}]</div>
+    <div class="dim">---</div>
+  </div>
+</a>
+{% endif %}
+
+<section class="section">
+  <div class="section-head">
+    <h2>{% if paginator.page == 1 %}Recent posts{% else %}Posts · page {{ paginator.page }}{% endif %}</h2>
+    <span class="section-link">{{ paginator.total_posts }} posts</span>
+  </div>
+  <div class="post-grid">
+    {% for post in posts %}
+    {% if paginator.page == 1 and forloop.first %}{% continue %}{% endif %}
+    <a class="post-card" href="{{ site.baseurl }}{{ post.url }}">
+      <span class="post-card-date">{{ post.date | date: "%-d %b %Y" }}</span>
+      <h3 class="post-card-title">{{ post.title }}</h3>
+      <span class="post-card-tags">{% for tag in post.tags limit: 3 %}#{{ tag | strip }} {% endfor %}</span>
+    </a>
+    {% endfor %}
+    {% if paginator.page == 1 and paginator.next_page %}
+    <a class="post-card post-card-more" href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">more posts →</a>
+    {% endif %}
+  </div>
+
+  {% if paginator.total_pages > 1 %}
+  <nav class="pagination" aria-label="Pages">
+    {% if paginator.previous_page %}
+    <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}" aria-label="Newer posts">← newer</a>
+    {% endif %}
+    {% for p in (1..paginator.total_pages) %}
+      {% if p == paginator.page %}
+      <span class="current" aria-current="page">{{ p }}</span>
+      {% elsif p == 1 %}
+      <a href="{{ site.baseurl }}/">{{ p }}</a>
+      {% else %}
+      <a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', p }}">{{ p }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if paginator.next_page %}
+    <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}" aria-label="Older posts">older →</a>
+    {% endif %}
+  </nav>
   {% endif %}
-</div>
+</section>
+
+{% if paginator.page == 1 %}
+<section class="section">
+  <div class="section-head">
+    <h2>Browse by topic</h2>
+    <a class="section-link" href="{{ site.baseurl }}/tags/">all tags →</a>
+  </div>
+  {% capture tag_counts %}{% for tag in site.tags %}{{ tag[1].size | plus: 1000 }}#{{ tag[0] }}|{% endfor %}{% endcapture %}
+  {% assign sorted_tags = tag_counts | split: "|" | sort | reverse %}
+  <div class="tag-list">
+    {% for item in sorted_tags limit: 12 %}
+      {% assign parts = item | split: "#" %}
+      {% assign name = parts[1] %}
+      <a class="tag-pill" href="{{ site.baseurl }}/tags/#{{ name | slugify }}">#{{ name }}<span class="count">{{ parts[0] | minus: 1000 }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

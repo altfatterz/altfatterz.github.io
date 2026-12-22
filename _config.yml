@@ -48,6 +48,8 @@ kramdown:
 
 sass:
   style: :compressed # expanded or compressed
+  # GitHub Pages still uses Ruby Sass 3.7, which needs @import; hide Dart Sass's warning about it locally
+  silence_deprecations: [import]
 
 # Use the following plug-ins
 plugins:

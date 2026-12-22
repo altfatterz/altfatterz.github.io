@@ -1,9 +1,9 @@
 ---
 ---
 
-@use "reset";
-@use "variables" as *;
-@use "syntax";
+@import "reset";
+@import "variables";
+@import "syntax";
 
 /* ---------- Base ---------- */
 
